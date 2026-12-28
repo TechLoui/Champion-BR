@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minha conta · Champion Saúde Animal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/assets/img/brand/icon.png" />
+  <link rel="stylesheet" href="/css/pages/minha-conta.css?v=1">
+  <!-- Meta Pixel: código base + PageView. O evento de compra fica na Shopify (ver js/meta-pixel.js). -->
+  <script src="/js/meta-pixel.js?v=20260902-3"></script>
+  <!-- Google Ads (gtag.js). A conversão de compra fica na Shopify (ver js/google-ads.js). -->
+  <script src="/js/google-ads.js?v=20260902-3"></script>
+  <meta name="robots" content="noindex, nofollow" />
+</head>
+<body>
+
+<div class="topbar">
+  <a href="/"><img src="/assets/img/brand/logo.png" alt="Champion" /></a>
+  <div class="nav">
+    <a href="/produtos">Produtos</a>
+    <a href="/blog">Blog</a>
+    <button class="btn btn-danger" id="logoutBtn">Sair</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="header">
+    <div class="avatar" id="avatar">A</div>
+    <div>
+      <h1 id="userName">Olá!</h1>
+      <p id="userEmail">—</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <nav class="nav-card">
+      <button class="is-active" data-tab="orders" type="button">📦 Meus pedidos</button>
+      <button data-tab="profile" type="button">👤 Dados pessoais</button>
+      <button data-tab="address" type="button">📍 Endereço</button>
+      <button data-tab="security" type="button">🔒 Segurança</button>
+    </nav>
+
+    <div>
+      <!-- Orders -->
+      <section data-panel="orders">
+        <!-- Pedidos reais, vindos da Shopify (js/conta-shopify.js). O bloco
+             abaixo é o histórico local antigo, mantido durante a transição. -->
+        <div id="shopifyOrders"></div>
+        <div id="ordersList"></div>
+      </section>
+
+      <!-- Profile -->
+      <section data-panel="profile" hidden>
+        <div class="card">
+          <h2>Dados pessoais</h2>
+          <div class="row">
+            <div class="field"><label>Nome completo</label><input id="pName" type="text" /></div>
+            <div class="field"><label>Telefone / WhatsApp</label><input id="pPhone" type="tel" /></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>E-mail</label><input id="pEmail" type="email" disabled /></div>
+            <div class="field"><label>CPF / CNPJ</label><input id="pDoc" type="text" /></div>
+          </div>
+          <div class="field" style="max-width:300px"><label>Perfil</label><select id="pProfile">
+            <option value="pessoa-fisica">Pessoa física</option>
+            <option value="pecuarista">Pecuarista / fazenda</option>
+            <option value="revenda">Revenda</option>
+          </select></div>
+          <div style="margin-top:8px"><button class="btn btn-primary" id="saveProfile">Salvar alterações</button></div>
+        </div>
+      </section>
+
+      <!-- Address -->
+      <section data-panel="address" hidden>
+        <div class="card">
+          <h2>Endereço de entrega padrão</h2>
+          <div class="row">
+            <div class="field"><label>CEP</label><input id="aCep" type="text" /></div>
+            <div class="field"><label>UF</label><input id="aUf" type="text" maxlength="2" /></div>
+          </div>
+          <div class="field"><label>Cidade</label><input id="aCity" type="text" /></div>
+          <div class="row">
+            <div class="field"><label>Endereço</label><input id="aStreet" type="text" /></div>
+            <div class="field"><label>Número</label><input id="aNumber" type="text" /></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>Complemento</label><input id="aCompl" type="text" /></div>
+            <div class="field"><label>Bairro</label><input id="aNeigh" type="text" /></div>
+          </div>
+          <div style="margin-top:8px"><button class="btn btn-primary" id="saveAddress">Salvar endereço</button></div>
+        </div>
+      </section>
+
+      <!-- Security -->
+      <section data-panel="security" hidden>
+        <div class="card">
+          <h2>Segurança</h2>
+          <p style="font-size:13px;color:#687080;margin-bottom:14px">Para trocar sua senha, enviamos um link seguro de redefinição para o seu e-mail cadastrado.</p>
+          <button class="btn btn-primary" id="resetPwdBtn" type="button">Enviar link de redefinição de senha</button>
+          <p class="feedback" id="securityFeedback" style="font-size:13px;font-weight:600;min-height:18px;margin-top:12px"></p>
+          <div style="background:#F4F5F8;padding:12px 14px;border-radius:8px;font-size:13px;color:#687080;margin-top:4px"><strong>Última sessão:</strong> <span id="lastLogin">—</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="/js/customer-store.js?v=20260902-3"></script>
+<script src="/js/order-store.js?v=20260902-3"></script>
+<script src="/js/conta-shopify.js?v=20260902-3"></script>
+<script src="/js/pages/minha-conta.js?v=1"></script>
+</body>
+</html>

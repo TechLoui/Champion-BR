@@ -1,0 +1,79 @@
+# Champion Saúde Animal — Hostinger (Apache)
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Força o domínio canônico sem www para todos os acessos, inclusive os da
+  # rede interna da Champion. Precisa vir antes das demais regras.
+  RewriteCond %{HTTP_HOST} ^www\.champion\.ind\.br$ [NC]
+  RewriteRule ^ https://champion.ind.br%{REQUEST_URI} [R=301,L]
+
+  # Home: /index e /index.html → /
+  RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+
+  # Remove o .html da URL (301) — endereço fica limpo
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # Caso especial: /guias coexiste com a pasta guias/ → serve o índice guias.html
+  # ATENÇÃO: guias.html e a pasta guias/ existem só no servidor, não neste
+  # repositório. Um deploy que apague o que não está aqui derruba essa rota.
+  RewriteRule ^guias/?$ guias.html [L]
+
+  # Catálogo: /produtos agora coexiste com a pasta produtos/ (páginas geradas).
+  # Sem esta linha, a regra genérica lá embaixo vê um diretório, desiste, e o
+  # Apache tenta listar a pasta em vez de servir o catálogo.
+  RewriteRule ^produtos/?$ produtos.html [L]
+
+  # Produto por caminho: /produtos/<slug>
+  # Quando existe a página gerada (tools/gerar-produtos.js), a regra genérica lá
+  # embaixo a serve direto — HTML real, com título e texto do produto no fonte.
+  # Esta regra é o plano B para handle sem página gerada: cai no produto.html,
+  # que monta tudo por JavaScript.
+  # Precisa vir ANTES da regra genérica (senão devolve 500).
+  RewriteCond %{DOCUMENT_ROOT}/produtos/$1.html !-f
+  RewriteRule ^produtos/([a-z0-9-]+)/?$ produto.html?p=$1 [L,QSA]
+
+  # Serve internamente o .html correspondente à URL sem extensão
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+# Compressão
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml application/xml
+</IfModule>
+
+# Cache de assets estáticos
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css            "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
+  ExpiresByType image/png           "access plus 7 days"
+  ExpiresByType image/jpeg          "access plus 7 days"
+  ExpiresByType image/webp          "access plus 7 days"
+  ExpiresByType image/svg+xml       "access plus 7 days"
+  ExpiresByType font/woff2          "access plus 7 days"
+</IfModule>
+
+DirectoryIndex index.html
+
+# Página de erro própria, devolvida com status 404 de verdade.
+# Antes isto era /index.html: qualquer endereço inválido — inclusive um CSS que
+# não existe — recebia a home com status 200. Foi o que transformou "arquivo não
+# encontrado" em "página sem estilo", sem nenhum erro visível no console, e o que
+# fazia o Google enxergar a home duplicada em toda URL inválida do site.
+ErrorDocument 404 /404.html
+
+# A trilha do mapa foi entregue como musica.mpeg, mas o conteudo e MP3.
+# Sem esta linha o Apache anuncia .mpeg como video/mpeg e parte dos
+# navegadores recusa o arquivo num elemento de audio — a musica simplesmente
+# nao toca, sem erro visivel. Aqui so o rotulo muda; o arquivo e o mesmo.
+<IfModule mod_mime.c>
+  AddType audio/mpeg .mpeg .mp3
+</IfModule>

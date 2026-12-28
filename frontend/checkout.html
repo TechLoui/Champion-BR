@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finalizar compra · Champion Saúde Animal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/assets/img/brand/icon.png" />
+  <link rel="stylesheet" href="/css/pages/checkout.css?v=1">
+  <!-- Meta Pixel: código base + PageView. O evento de compra fica na Shopify (ver js/meta-pixel.js). -->
+  <script src="/js/meta-pixel.js?v=20260902-3"></script>
+  <!-- Google Ads (gtag.js). A conversão de compra fica na Shopify (ver js/google-ads.js). -->
+  <script src="/js/google-ads.js?v=20260902-3"></script>
+  <meta name="robots" content="noindex, nofollow" />
+</head>
+<body>
+
+<div class="topbar">
+  <a href="/"><img src="/assets/img/brand/logo.png" alt="Champion" /></a>
+  <a class="back" href="/">← Continuar comprando</a>
+</div>
+
+<!-- ─── Checkout (steps 1-3) ─── -->
+<div class="wrap" id="checkoutWrap">
+  <div>
+    <h1>Finalizar compra</h1>
+    <p class="lead">Preparando seu pedido…</p>
+  </div>
+  <!-- Order summary (sticky) -->
+  <aside class="summary">
+    <h2>Resumo do pedido</h2>
+    <ul class="summary-list" id="summaryItems"></ul>
+    <div class="totals" id="totals"></div>
+  </aside>
+</div>
+
+
+<script src="/js/customer-store.js?v=20260902-3"></script>
+<script src="/js/order-store.js?v=20260902-3"></script>
+<script src="/js/pages/checkout.js?v=1"></script>
+</body>
+</html>

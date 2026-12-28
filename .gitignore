@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build / cache
+dist/
+champion-site-hostinger*.zip
+.cache/
+.parcel-cache/
+
+# Browser verification artifacts
+.playwright-cli/
+output/playwright/
+output/qa-ia-*/
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*-service-account.json
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+champion-site-hostinger*/
+Champion Hostinger/
+output/
+
+# Temporary verification and generated Firebase template
+.qa/
+functions/produto-template.html
+
+# Independent projects and old delivery archives
+/champion-ads/
+/dualshock-overlay/
+/Aurora-ADS-*/
+/Aurora-ADS-*.zip
+/Champion-Ads-Netlify/

@@ -1,0 +1,36 @@
+
+    .privacy-page { min-height: 100vh; background: #fff; }
+    .privacy-page a:focus-visible { outline: 2px solid #1e4c8f; outline-offset: 4px; }
+    .privacy-skip { position: absolute; top: 1rem; left: 1rem; z-index: 2; padding: .75rem 1rem; background: #fff; transform: translateY(-180%); }
+    .privacy-skip:focus { transform: none; }
+    .privacy-header { border-bottom: 1px solid #e3ebf5; }
+    .privacy-width { width: min(100% - 2.5rem, 67rem); margin-inline: auto; }
+    .privacy-header-inner { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .privacy-header img { display: block; width: min(10rem, 44vw); height: auto; }
+    .privacy-header a:last-child { color: #1e4c8f; font-weight: 700; }
+    .privacy-hero { background: #f2f6fb; border-bottom: 1px solid #e3ebf5; padding-block: clamp(2.5rem, 6vw, 5rem); }
+    .privacy-breadcrumb { color: #40516d; font-size: .9rem; }
+    .privacy-hero h1 { margin-block: .7rem .85rem; max-width: 50rem; color: #16294d; font: 800 clamp(2.1rem, 5.3vw, 3.85rem)/1.08 Inter, system-ui, sans-serif; letter-spacing: -.045em; }
+    .privacy-hero p { max-width: 43rem; margin: 0; color: #40516d; font-size: 1.08rem; line-height: 1.65; }
+    .privacy-layout { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: clamp(2rem, 5.5vw, 4.75rem); padding-block: clamp(2rem, 5vw, 4.25rem); align-items: start; }
+    .privacy-toc { position: sticky; top: 1.5rem; border-left: 2px solid #e3ebf5; padding-left: 1rem; }
+    .privacy-toc h2 { margin: 0 0 .6rem; color: #16294d; font: 750 1rem/1.4 Inter, system-ui, sans-serif; }
+    .privacy-toc ul { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+    .privacy-toc a { display: inline-block; padding-block: .25rem; font-size: .94rem; }
+    .privacy-copy { min-width: 0; max-width: 46rem; color: #253653; font-size: 1rem; line-height: 1.7; overflow-wrap: anywhere; }
+    .privacy-copy section + section { margin-top: 2.2rem; padding-top: 2.2rem; border-top: 1px solid #e3ebf5; }
+    .privacy-copy section { scroll-margin-top: 1.5rem; }
+    .privacy-copy h2 { margin-bottom: .75rem; color: #16294d; font: 780 clamp(1.35rem, 2.6vw, 1.75rem)/1.2 Inter, system-ui, sans-serif; letter-spacing: -.025em; }
+    .privacy-copy p { margin: 0 0 .8rem; }
+    .privacy-copy p:last-child { margin-bottom: 0; }
+    .privacy-copy ul { margin: 0 0 .8rem; padding-left: 1.25rem; list-style: disc; }
+    .privacy-copy li + li { margin-top: .55rem; }
+    .privacy-page main a { color: #1e4c8f; text-decoration: underline; text-underline-offset: .18em; }
+    .privacy-contact { padding: 1.3rem 1.4rem; border: 1px solid #d8e4f2; border-radius: 1rem; background: #f2f6fb; }
+    .privacy-footer { background: #0d1b33; color: #fff; padding-block: 1.5rem; }
+    .privacy-footer .privacy-width { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; }
+    .privacy-footer a { text-decoration: underline; text-underline-offset: .18em; }
+    @media (max-width: 700px) {
+      .privacy-layout { grid-template-columns: 1fr; gap: 1.75rem; }
+      .privacy-toc { position: static; }
+    }

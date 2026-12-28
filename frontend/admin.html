@@ -1,0 +1,1554 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Painel Administrativo · Champion Saúde Animal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/assets/img/brand/icon.png" />
+  <link rel="stylesheet" href="/css/pages/admin.css?v=1">
+  <style>    .dash-line .area  { fill: url(#dashLineGrad); opacity: 0.18; }</style>
+  <link rel="stylesheet" href="/css/pages/admin-panels.css?v=1">
+  <meta name="robots" content="noindex, nofollow" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     APP SHELL
+════════════════════════════════════════════════ -->
+<div class="ap-sidebar-backdrop" id="apSidebarBackdrop" aria-hidden="true"></div>
+<div class="ap-shell" data-admin-app hidden>
+
+  <!-- ── Sidebar ── -->
+  <aside class="ap-sidebar" id="apSidebar">
+    <a href="/" class="ap-sidebar-brand" aria-label="Champion — ir para o site">
+      <img src="/assets/img/brand/LOGO%20BRANCA.png" alt="Champion" />
+    </a>
+
+    <nav class="ap-nav admin-nav" aria-label="Administração">
+      <span class="ap-nav-label">Navegação</span>
+
+      <button class="is-active" type="button" data-admin-tab="dashboard" aria-selected="true">
+        <svg class="ap-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Visão Geral
+      </button>
+
+      <button type="button" data-admin-tab="orders" aria-selected="false">
+        <svg class="ap-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+        Pedidos
+      </button>
+
+      <button type="button" data-admin-tab="products" aria-selected="false">
+        <svg class="ap-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        Catálogo
+      </button>
+
+      <button type="button" data-admin-tab="customers" aria-selected="false">
+        <svg class="ap-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Clientes
+      </button>
+
+      <button type="button" data-admin-tab="banners" aria-selected="false">
+        <svg class="ap-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><circle cx="8.5" cy="15" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Banners Site
+      </button>
+
+      <button type="button" data-admin-tab="downloads" aria-selected="false">
+        <svg class="ap-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 21h14a2 2 0 0 0 2-2v-3"/><path d="M3 16v3a2 2 0 0 0 2 2"/></svg>
+        Downloads do site
+      </button>
+
+      <!-- Categorias agora é gerenciada por um modal dentro do Catálogo,
+           então o item do menu lateral foi removido para simplificar. -->
+
+
+      <!-- Dropdown Relatórios -->
+      <div class="ap-nav-group" id="reportsGroup">
+        <button class="ap-nav-toggle" type="button" id="reportsToggle">
+          <span style="display:flex;align-items:center;gap:10px">
+            <svg class="ap-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><polyline points="7 14 11 10 14 13 21 6"/></svg>
+            Relatórios
+          </span>
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="ap-nav-submenu">
+          <button type="button" data-admin-tab="rep-sales"><span class="submini"></span>Total de Vendas</button>
+          <button type="button" data-admin-tab="rep-bestsellers"><span class="submini"></span>Produtos Mais Vendidos</button>
+          <button type="button" data-admin-tab="rep-avg-ticket"><span class="submini"></span>Ticket Médio</button>
+          <button type="button" data-admin-tab="rep-pending"><span class="submini"></span>Pedidos Pendentes</button>
+          <button type="button" data-admin-tab="rep-financial"><span class="submini"></span>Relatório Financeiro</button>
+          <button type="button" data-admin-tab="rep-abandoned"><span class="submini"></span>Abandono de Carrinho</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="ap-sidebar-foot">
+      <div class="ap-sidebar-user">
+        <div class="ap-avatar">A</div>
+        <div class="ap-user-info">
+          <div class="ap-user-email" id="adminUser">admin@champion.com.br</div>
+          <div class="ap-user-mode" id="adminMode">Local</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <div class="ap-main">
+
+    <!-- Topbar -->
+    <header class="ap-topbar">
+      <button class="ap-mobile-toggle" type="button" id="apMobileToggle" aria-label="Abrir menu" aria-controls="apSidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="ap-topbar-left">
+        <span class="ap-topbar-crumb">Champion</span>
+        <span class="ap-topbar-title">Painel administrativo</span>
+      </div>
+      <div class="ap-topbar-actions">
+        <button class="ap-topbar-icon" type="button" data-admin-tab="leads" title="Contatos / leads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="badge-count" id="topbarLeadsBadge" hidden>0</span>
+        </button>
+        <button class="ap-topbar-icon" type="button" data-admin-tab="settings" title="Configurações">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <a class="ap-btn ap-btn-ghost" href="/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Ver site
+        </a>
+        <button class="ap-btn ap-btn-danger" type="button" id="adminLogout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable content -->
+    <div class="ap-content">
+
+      <!-- ─── Dashboard ─── -->
+      <section data-admin-panel="dashboard" class="is-active">
+
+        <!-- ── Hero ── -->
+        <div class="dash-hello">
+          <div>
+            <h2 id="dashHelloTitle">Olá, admin 👋</h2>
+            <p id="dashHelloSub">Aqui está o resumo do seu negócio hoje.</p>
+          </div>
+          <div class="dash-hello-filter">
+            <select class="dash-period" id="dashPeriod">
+              <option value="30">Últimos 30 dias</option>
+              <option value="7">Últimos 7 dias</option>
+              <option value="90">Último trimestre</option>
+              <option value="365">Último ano</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ── KPI cards com sparkline ── -->
+        <div class="dash-kpis">
+          <div class="dash-kpi">
+            <div class="dash-kpi-head">
+              <span class="dash-kpi-label">Receita</span>
+              <span class="dash-kpi-icon orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
+            </div>
+            <div class="dash-kpi-value" id="kpiRevenue">R$ —</div>
+            <div class="dash-kpi-foot">
+              <span class="dash-kpi-trend up" id="kpiRevenueTrend">▲ —</span>
+              <svg class="dash-spark" id="sparkRevenue" viewBox="0 0 70 28" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+
+          <div class="dash-kpi">
+            <div class="dash-kpi-head">
+              <span class="dash-kpi-label">Pedidos</span>
+              <span class="dash-kpi-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+              </span>
+            </div>
+            <div class="dash-kpi-value" id="kpiOrders">—</div>
+            <div class="dash-kpi-foot">
+              <span class="dash-kpi-trend up" id="kpiOrdersTrend">▲ —</span>
+              <svg class="dash-spark" id="sparkOrders" viewBox="0 0 70 28" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+
+          <div class="dash-kpi">
+            <div class="dash-kpi-head">
+              <span class="dash-kpi-label">Clientes</span>
+              <span class="dash-kpi-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </span>
+            </div>
+            <div class="dash-kpi-value" id="kpiCustomers">—</div>
+            <div class="dash-kpi-foot">
+              <span class="dash-kpi-trend up" id="kpiCustomersTrend">▲ —</span>
+              <svg class="dash-spark" id="sparkCustomers" viewBox="0 0 70 28" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+
+          <div class="dash-kpi">
+            <div class="dash-kpi-head">
+              <span class="dash-kpi-label">Ticket médio</span>
+              <span class="dash-kpi-icon purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </span>
+            </div>
+            <div class="dash-kpi-value" id="kpiTicket">R$ —</div>
+            <div class="dash-kpi-foot">
+              <span class="dash-kpi-trend flat" id="kpiTicketTrend">— %</span>
+              <svg class="dash-spark" id="sparkTicket" viewBox="0 0 70 28" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Linha + Donut ── -->
+        <div class="dash-grid">
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3>Receita por dia</h3>
+                <p id="lineSubtitle">Evolução do faturamento no período</p>
+              </div>
+              <span class="dash-card-tag" id="lineTotal">R$ —</span>
+            </div>
+            <svg class="dash-line" id="lineChart" viewBox="0 0 700 220" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="dashLineGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1E4C8F" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#1E4C8F" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- chart populated by JS -->
+            </svg>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3>Pedidos por status</h3>
+                <p>Distribuição em tempo real</p>
+              </div>
+            </div>
+            <div class="dash-donut-wrap">
+              <div class="dash-donut-svg-wrap">
+                <svg class="dash-donut" viewBox="0 0 168 168" id="donutChart">
+                  <circle class="dash-donut-bg" cx="84" cy="84" r="64"/>
+                  <!-- slices populated by JS -->
+                </svg>
+                <div class="dash-donut-center">
+                  <div class="dash-donut-total" id="donutTotal">0</div>
+                  <div class="dash-donut-label">pedidos</div>
+                </div>
+              </div>
+              <div class="dash-legend" id="donutLegend"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Top produtos + Pizza pagamentos ── -->
+        <div class="dash-grid">
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3>Top produtos</h3>
+                <p>Mais vendidos no período</p>
+              </div>
+            </div>
+            <div class="dash-bars" id="topProducts"></div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3>Forma de pagamento</h3>
+                <p>Distribuição dos pedidos pagos</p>
+              </div>
+            </div>
+            <div class="dash-donut-wrap">
+              <svg class="dash-pie" viewBox="0 0 180 180" id="pieChart"></svg>
+              <div class="dash-legend" id="pieLegend"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Catálogo (compacto) + Atividade ── -->
+        <div class="dash-grid equal">
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3>Catálogo &amp; conteúdo</h3>
+                <p>Status atual do que está no ar</p>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13px">
+              <div style="background:#F9FAFB;padding:14px;border-radius:10px;border:1px solid #F0F2F6">
+                <div style="color:#9EA6B4;font-size:11.5px;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;margin-bottom:4px">Produtos</div>
+                <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:800;line-height:1.05" id="adminStatsProducts">—</div>
+                <div style="color:#1A9B5F;font-size:12px;font-weight:600;margin-top:2px"><span id="adminStatsPublished">—</span> publicados · <span id="adminStatsDrafts">—</span> rascunhos</div>
+              </div>
+              <div style="background:#F9FAFB;padding:14px;border-radius:10px;border:1px solid #F0F2F6">
+                <div style="color:#9EA6B4;font-size:11.5px;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;margin-bottom:4px">Banners ativos</div>
+                <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:800;line-height:1.05" id="adminStatsBanners">—</div>
+                <div style="color:#687080;font-size:12px;margin-top:2px">No carrossel da home</div>
+              </div>
+              <div style="background:#F9FAFB;padding:14px;border-radius:10px;border:1px solid #F0F2F6">
+                <div style="color:#9EA6B4;font-size:11.5px;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;margin-bottom:4px">Contatos abertos</div>
+                <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:800;line-height:1.05" id="adminStatsLeads">—</div>
+                <div style="color:#D97706;font-size:12px;font-weight:600;margin-top:2px">Aguardando resposta</div>
+              </div>
+              <div style="background:#F9FAFB;padding:14px;border-radius:10px;border:1px solid #F0F2F6">
+                <div style="color:#9EA6B4;font-size:11.5px;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;margin-bottom:4px">Posts publicados</div>
+                <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:800;line-height:1.05" id="adminStatsPosts">—</div>
+                <div style="color:#687080;font-size:12px;margin-top:2px">No blog Champion</div>
+              </div>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+              <button class="ap-btn ap-btn-ghost ap-btn-sm" type="button" data-admin-tab="products">Gerenciar produtos</button>
+              <button class="ap-btn ap-btn-ghost ap-btn-sm" type="button" data-admin-tab="banners">Gerenciar banners</button>
+              <a class="ap-btn ap-btn-ghost ap-btn-sm" href="/painel-blog">Painel do blog</a>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3>Atividade recente</h3>
+                <p>Últimas movimentações no painel</p>
+              </div>
+            </div>
+            <div class="dash-feed" id="dashFeed"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ─── Produtos ─── -->
+      <section data-admin-panel="products" hidden>
+
+        <div class="ap-section-head">
+          <div>
+            <h2>Catálogo de produtos</h2>
+            <p>Gerencie todo o catálogo Champion. Use o <strong>lápis</strong> para editar, o <strong>olho</strong> para visualizar no site e a <strong>lixeira</strong> para remover.</p>
+          </div>
+          <div class="ap-section-head-actions">
+            <button class="ap-btn ap-btn-ghost" type="button" id="adminOpenCategories">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              Categorias
+            </button>
+            <button class="ap-btn ap-btn-ghost" type="button" id="adminSeedProducts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+              Restaurar padrão
+            </button>
+            <button class="ap-btn ap-btn-primary" type="button" id="adminNewProduct">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Novo produto
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI cards no topo do catálogo -->
+        <div class="cat-kpis">
+          <div class="cat-kpi">
+            <div class="cat-kpi-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+            <div>
+              <span class="cat-kpi-label">Total no catálogo</span>
+              <strong class="cat-kpi-value" id="catKpiTotal">—</strong>
+            </div>
+          </div>
+          <div class="cat-kpi">
+            <div class="cat-kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div>
+              <span class="cat-kpi-label">Publicados</span>
+              <strong class="cat-kpi-value" id="catKpiPublished">—</strong>
+              <span class="cat-kpi-sub" id="catKpiPubPct">—</span>
+            </div>
+          </div>
+          <div class="cat-kpi">
+            <div class="cat-kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16"/></svg></div>
+            <div>
+              <span class="cat-kpi-label">Rascunhos</span>
+              <strong class="cat-kpi-value" id="catKpiDrafts">—</strong>
+              <span class="cat-kpi-sub" id="catKpiDraftHint">Aguardando publicação</span>
+            </div>
+          </div>
+          <div class="cat-kpi">
+            <div class="cat-kpi-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div>
+              <span class="cat-kpi-label">Preço médio</span>
+              <strong class="cat-kpi-value" id="catKpiAvgPrice">—</strong>
+              <span class="cat-kpi-sub" id="catKpiPriceRange">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toolbar avançada -->
+        <div class="cat-toolbar">
+          <div class="cat-toolbar-search">
+            <div class="ap-search-wrap" style="max-width:none">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input id="adminProductSearch" type="search" placeholder="Buscar por nome, categoria ou ID..." autocomplete="off" />
+            </div>
+          </div>
+          <div class="cat-toolbar-filters">
+            <select class="ap-filter" id="adminProductSpeciesFilter" title="Filtrar por espécie">
+              <option value="">Todas espécies</option>
+              <option value="bovinos">Bovinos</option>
+              <option value="equinos">Equinos</option>
+              <option value="suinos">Suínos</option>
+              <option value="aves">Aves</option>
+              <option value="minerais">Minerais</option>
+              <option value="ambientes">Ambientes</option>
+              <option value="veterinario">Veterinário</option>
+            </select>
+            <select class="ap-filter" id="adminProductStatusFilter" title="Filtrar por status">
+              <option value="">Todos status</option>
+              <option value="published">Publicados</option>
+              <option value="draft">Rascunhos</option>
+            </select>
+            <select class="ap-filter" id="adminProductSort" title="Ordenar por">
+              <option value="order">Ordem padrão</option>
+              <option value="name-asc">Nome (A → Z)</option>
+              <option value="name-desc">Nome (Z → A)</option>
+              <option value="price-asc">Preço (menor → maior)</option>
+              <option value="price-desc">Preço (maior → menor)</option>
+              <option value="newest">Recém-cadastrados</option>
+            </select>
+            <div class="cat-view-toggle" role="group" aria-label="Modo de visualização">
+              <button type="button" class="is-active" data-view-mode="grid" title="Visualização em cards">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              </button>
+              <button type="button" data-view-mode="list" title="Visualização em lista">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chips de filtros ativos + resultado -->
+        <div class="cat-result-bar" id="catResultBar"></div>
+
+        <!-- Grid/Lista de produtos -->
+        <div class="prod-grid" id="adminProductList" data-view-mode="grid"></div>
+
+      </section>
+
+      <!-- Drawer: criar / editar produto -->
+      <div class="prod-drawer" id="productDrawer">
+        <div class="prod-drawer-overlay" data-close-drawer></div>
+        <aside class="prod-drawer-panel">
+          <header class="prod-drawer-head">
+            <div>
+              <h3 id="productDrawerTitle">Novo produto</h3>
+              <p id="productDrawerSub">Preencha as informações do produto abaixo.</p>
+            </div>
+            <button class="prod-drawer-close" type="button" data-close-drawer aria-label="Fechar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </header>
+          <div class="prod-drawer-body">
+            <form class="admin-product-form" id="adminProductForm">
+              <input type="hidden" name="order" />
+              <div class="ap-form-grid">
+                <div class="ap-form-field full">
+                  <label for="productName">Nome do produto</label>
+                  <input id="productName" name="name" placeholder="Ex: Difly Pour-On" required />
+                </div>
+                <div class="ap-form-field">
+                  <label for="productId">URL / ID</label>
+                  <input id="productId" name="id" placeholder="difly-pour-on" required />
+                </div>
+                <div class="ap-form-field">
+                  <label for="productStatus">Status</label>
+                  <select id="productStatus" name="status">
+                    <option value="published">Publicado</option>
+                    <option value="draft">Rascunho</option>
+                  </select>
+                </div>
+                <div class="ap-form-field">
+                  <label for="productCategory">Categoria</label>
+                  <select id="productCategory" name="category" required></select>
+                  <small style="color:#687080;font-size:11.5px;margin-top:4px">
+                    Gerencie em <button type="button" class="link-as-btn" id="openCategoriesFromForm">Categorias</button>.
+                  </small>
+                </div>
+                <div class="ap-form-field">
+                  <label for="productSpecies">Espécie</label>
+                  <select id="productSpecies" name="species"></select>
+                </div>
+                <div class="ap-form-field">
+                  <label for="productTag">Selo (opcional)</label>
+                  <input id="productTag" name="tag" placeholder="Mais vendido" />
+                </div>
+                <div class="ap-form-field">
+                  <label for="productPrice">Preço base (R$)</label>
+                  <input id="productPrice" name="price" type="number" step="0.01" min="0" placeholder="129.90" />
+                  <small style="color:#687080;font-size:11.5px;margin-top:4px">
+                    Se houver variantes, cada uma terá seu próprio preço — este aqui é usado quando o produto não tem variantes.
+                  </small>
+                </div>
+                <div class="ap-form-field full">
+                  <label>Imagem do produto</label>
+                  <div class="image-input-group">
+                    <input id="productImage" name="image" placeholder="assets/img/products/difly.png" />
+                    <button type="button" class="ap-btn ap-btn-ghost ap-btn-sm" id="adminProductPickFile">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      Upload
+                    </button>
+                    <input type="file" id="adminProductFile" accept="image/jpeg,image/png,image/webp" style="display:none" />
+                  </div>
+                  <img id="adminProductPreview" src="" alt="" hidden />
+                </div>
+                <div class="ap-form-field full">
+                  <label for="productExcerpt">Resumo</label>
+                  <textarea id="productExcerpt" name="excerpt" placeholder="Descrição curta exibida no catálogo" required></textarea>
+                </div>
+                <div class="ap-form-field full">
+                  <label for="productHeadline">Chamada da página do produto</label>
+                  <input id="productHeadline" name="headline" placeholder="Frase de destaque para a página do produto" />
+                </div>
+                <div class="ap-form-field full">
+                  <label for="productContent">Descrição completa</label>
+                  <textarea id="productContent" name="content" placeholder="Texto completo sobre o produto" style="min-height:100px;"></textarea>
+                </div>
+                <div class="ap-form-field full">
+                  <label for="productBenefits">Benefícios (um por linha)</label>
+                  <textarea id="productBenefits" name="benefits" placeholder="Cada linha será um item da lista"></textarea>
+                </div>
+                <div class="ap-form-field full">
+                  <label for="productUsage">Modo de uso</label>
+                  <textarea id="productUsage" name="usage" placeholder="Instruções de aplicação"></textarea>
+                </div>
+                <div class="ap-form-field full">
+                  <label for="productPresentations">Apresentações (texto livre)</label>
+                  <input id="productPresentations" name="presentations" placeholder="Consultar embalagem" />
+                </div>
+
+                <div class="ap-form-field full">
+                  <label style="display:flex;align-items:center;gap:8px;justify-content:space-between">
+                    Variantes
+                    <button type="button" class="ap-btn ap-btn-ghost ap-btn-sm" id="adminAddVariant">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                      Adicionar variante
+                    </button>
+                  </label>
+                  <small style="color:#687080;font-size:11.5px;margin-bottom:8px">
+                    Quando o produto tem versões (Ex.: <em>200ml</em> e <em>350ml</em> com preços diferentes), cadastre cada uma aqui. O cliente escolhe na página do produto.
+                  </small>
+                  <div id="variantsList" class="variants-list"></div>
+                </div>
+
+                <div class="ap-form-field full">
+                  <label style="display:flex;align-items:center;gap:8px;justify-content:space-between">
+                    Perguntas frequentes (FAQ)
+                    <button type="button" class="ap-btn ap-btn-ghost ap-btn-sm" id="adminAddFaq">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                      Adicionar pergunta
+                    </button>
+                  </label>
+                  <small style="color:#687080;font-size:11.5px;margin-bottom:8px">
+                    Perguntas reais que os clientes fazem (dose, validade, indicação...). Aparecem na página do produto e ajudam no Google (rich results). Se deixar vazio, o site gera perguntas automáticas a partir dos dados.
+                  </small>
+                  <div id="faqList" class="faq-list"></div>
+                </div>
+              </div>
+              <div class="ap-feedback blog-admin-feedback" id="adminProductFeedback" aria-live="polite"></div>
+            </form>
+          </div>
+          <div class="prod-drawer-foot">
+            <button class="ap-btn ap-btn-ghost" type="button" data-close-drawer>Cancelar</button>
+            <button class="ap-btn ap-btn-primary" type="submit" form="adminProductForm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span id="adminProductSubmitLabel">Salvar produto</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Drawer: gerenciar categorias e espécies do catálogo -->
+      <div class="prod-drawer drawer-wide" id="categoriesDrawer">
+        <div class="prod-drawer-overlay" data-close-drawer></div>
+        <aside class="prod-drawer-panel">
+          <header class="prod-drawer-head">
+            <div>
+              <h3>Categorias do catálogo</h3>
+              <p>Categorias e espécies aparecem como filtros no catálogo público e nos selects do formulário de produto.</p>
+            </div>
+            <button class="prod-drawer-close" type="button" data-close-drawer aria-label="Fechar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </header>
+          <div class="prod-drawer-body">
+            <div class="tax-grid">
+              <div class="tax-col">
+                <div class="tax-col-head">
+                  <h4>Categorias</h4>
+                  <p>Ex.: Larvicida, Vermífugo, Mineralização.</p>
+                </div>
+                <div class="tax-list" id="taxColGroups" data-tax="groups"></div>
+                <form class="tax-add" data-tax-add-form="groups">
+                  <input type="text" placeholder="Nome da categoria" required />
+                  <button type="submit" class="ap-btn ap-btn-ghost ap-btn-sm">+ Adicionar</button>
+                </form>
+              </div>
+              <div class="tax-col">
+                <div class="tax-col-head">
+                  <h4>Espécies</h4>
+                  <p>Ex.: Bovinos, Equinos, Aves.</p>
+                </div>
+                <div class="tax-list" id="taxColSpecies" data-tax="species"></div>
+                <form class="tax-add" data-tax-add-form="species">
+                  <input type="text" placeholder="Nome da espécie" required />
+                  <button type="submit" class="ap-btn ap-btn-ghost ap-btn-sm">+ Adicionar</button>
+                </form>
+              </div>
+            </div>
+            <p class="ap-feedback" id="categoriesFeedback" role="status"></p>
+          </div>
+          <div class="prod-drawer-foot">
+            <button class="ap-btn ap-btn-ghost" type="button" data-close-drawer>Fechar</button>
+            <button class="ap-btn ap-btn-primary" type="button" id="adminSaveCategories">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg>
+              Salvar alterações
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ─── Pedidos ─── -->
+      <section data-admin-panel="orders" hidden>
+        <div class="ap-section-head">
+          <div>
+            <h2>Pedidos</h2>
+            <p>Acompanhe pedidos do recebimento à entrega. Use o botão <strong>Avançar</strong> para promover o status.</p>
+          </div>
+          <div class="ap-section-head-actions">
+            <span class="ap-tag" id="ordersTotalTag">— pedidos</span>
+          </div>
+        </div>
+
+        <div class="dash-kpis" id="ordersKpis" style="margin-bottom:20px"></div>
+
+        <div class="ap-data-toolbar">
+          <div class="ap-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="ordersSearch" type="search" placeholder="Buscar por número, cliente ou rastreio..." autocomplete="off" />
+          </div>
+          <select class="filter-select" id="ordersStatusFilter">
+            <option value="">Todos status</option>
+            <option value="pending">Aguardando pagamento</option>
+            <option value="paid">Pago</option>
+            <option value="separating">Em separação</option>
+            <option value="shipped">Em trânsito</option>
+            <option value="delivered">Entregue</option>
+            <option value="refunded">Estornado</option>
+            <option value="cancelled">Cancelado</option>
+          </select>
+          <div class="ap-date-range">
+            <label for="ordersDateFrom">De</label>
+            <input class="ap-date-input" id="ordersDateFrom" type="date" aria-label="Data inicial" />
+            <label for="ordersDateTo">até</label>
+            <input class="ap-date-input" id="ordersDateTo" type="date" aria-label="Data final" />
+          </div>
+          <select class="filter-select" id="ordersViewMode">
+            <option value="kanban">Visão Kanban</option>
+            <option value="list">Visão Lista</option>
+          </select>
+        </div>
+
+        <div id="ordersKanban"></div>
+        <div id="ordersList" class="ap-table-wrap" hidden></div>
+      </section>
+
+      <!-- ─── Clientes ─── -->
+      <section data-admin-panel="customers" hidden>
+        <div class="ap-section-head">
+          <div>
+            <h2>Clientes</h2>
+            <p>Base de clientes cadastrados pelo site. Visualize histórico de compras e gerencie status.</p>
+          </div>
+          <div class="ap-section-head-actions">
+            <span class="ap-tag" id="customersTotalTag">— clientes</span>
+          </div>
+        </div>
+
+        <div class="dash-kpis" id="customersKpis" style="margin-bottom:20px"></div>
+
+        <div class="ap-data-toolbar">
+          <div class="ap-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="customersSearch" type="search" placeholder="Buscar por nome, e-mail ou CPF/CNPJ..." autocomplete="off" />
+          </div>
+          <select class="filter-select" id="customersProfileFilter">
+            <option value="">Todos perfis</option>
+            <option value="pessoa-fisica">Pessoa Física</option>
+            <option value="pecuarista">Pecuarista</option>
+            <option value="revenda">Revenda</option>
+          </select>
+          <select class="filter-select" id="customersStatusFilter">
+            <option value="">Todos status</option>
+            <option value="active">Ativo</option>
+            <option value="blocked">Bloqueado</option>
+            <option value="trashed">Lixeira</option>
+          </select>
+        </div>
+
+        <div class="ap-table-wrap">
+          <div class="ap-table-scroll">
+            <table class="ap-data-table" id="customersTable">
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Perfil</th>
+                  <th>Cidade</th>
+                  <th class="num">Pedidos</th>
+                  <th class="num">Total gasto</th>
+                  <th>Última compra</th>
+                  <th>Status</th>
+                  <th class="col-actions">Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Drawer: editar cliente -->
+      <div class="prod-drawer" id="customerDrawer">
+        <div class="prod-drawer-overlay" data-close-drawer></div>
+        <aside class="prod-drawer-panel">
+          <header class="prod-drawer-head">
+            <div>
+              <h3 id="customerDrawerTitle">Editar cliente</h3>
+              <p id="customerDrawerSub">Atualize os dados cadastrais do cliente.</p>
+            </div>
+            <button class="prod-drawer-close" type="button" data-close-drawer aria-label="Fechar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </header>
+          <div class="prod-drawer-body">
+            <form class="admin-product-form" id="adminCustomerForm">
+              <input type="hidden" name="id" />
+              <div class="ap-form-grid">
+                <div class="ap-form-field full">
+                  <label for="customerName">Nome</label>
+                  <input id="customerName" name="name" placeholder="Nome completo" required />
+                </div>
+                <div class="ap-form-field">
+                  <label for="customerEmail">E-mail</label>
+                  <input id="customerEmail" name="email" type="email" placeholder="cliente@exemplo.com" required />
+                </div>
+                <div class="ap-form-field">
+                  <label for="customerPhone">Telefone</label>
+                  <input id="customerPhone" name="phone" placeholder="(00) 00000-0000" />
+                </div>
+                <div class="ap-form-field">
+                  <label for="customerCpfCnpj">CPF / CNPJ</label>
+                  <input id="customerCpfCnpj" name="cpfCnpj" placeholder="000.000.000-00" />
+                </div>
+                <div class="ap-form-field">
+                  <label for="customerProfile">Perfil</label>
+                  <select id="customerProfile" name="profile">
+                    <option value="pessoa-fisica">Pessoa Física</option>
+                    <option value="pecuarista">Pecuarista</option>
+                    <option value="revenda">Revenda</option>
+                  </select>
+                </div>
+              </div>
+              <p class="ap-feedback" id="adminCustomerFeedback" role="status"></p>
+            </form>
+          </div>
+          <footer class="prod-drawer-foot">
+            <button class="ap-btn ap-btn-ghost" type="button" data-close-drawer>Cancelar</button>
+            <button class="ap-btn ap-btn-primary" type="submit" form="adminCustomerForm">Salvar cliente</button>
+          </footer>
+        </aside>
+      </div>
+
+      <!-- ═══════════════════ RELATÓRIOS ═══════════════════ -->
+
+      <!-- Total de Vendas -->
+      <section data-admin-panel="rep-sales" hidden>
+        <div class="ap-section-head">
+          <div>
+            <h2>Total de Vendas</h2>
+            <p>Acompanhamento consolidado do volume vendido na operação.</p>
+          </div>
+          <div class="ap-section-head-actions">
+            <select class="filter-select" id="repSalesPeriod">
+              <option value="30">Últimos 30 dias</option>
+              <option value="7">Últimos 7 dias</option>
+              <option value="90">Trimestre</option>
+              <option value="365">Ano</option>
+            </select>
+          </div>
+        </div>
+        <div class="dash-kpis" id="repSalesKpis"></div>
+        <div class="dash-card" style="margin-top:18px">
+          <div class="dash-card-head">
+            <div><h3>Receita por dia</h3><p>Acompanhe a curva de faturamento</p></div>
+            <span class="dash-card-tag" id="repSalesTotal">R$ —</span>
+          </div>
+          <svg class="dash-line" id="repSalesChart" viewBox="0 0 700 220" preserveAspectRatio="none"></svg>
+        </div>
+      </section>
+
+      <!-- Produtos Mais Vendidos -->
+      <section data-admin-panel="rep-bestsellers" hidden>
+        <div class="ap-section-head">
+          <div>
+            <h2>Produtos Mais Vendidos</h2>
+            <p>Leitura de desempenho por item e categoria para apoiar decisões.</p>
+          </div>
+          <div class="ap-section-head-actions">
+            <select class="filter-select" id="repBestsellersPeriod">
+              <option value="30">Últimos 30 dias</option>
+              <option value="7">Últimos 7 dias</option>
+              <option value="90">Trimestre</option>
+              <option value="365">Ano</option>
+            </select>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-head"><div><h3>Top 10 produtos por receita</h3><p>Receita total e unidades vendidas no período</p></div></div>
+          <div class="ap-table-scroll">
+            <table class="ap-data-table" id="repBestsellersTable" style="min-width:600px">
+              <thead><tr><th>#</th><th>Produto</th><th class="num">Pedidos</th><th class="num">Unidades</th><th class="num">Receita</th><th class="num">% total</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ticket Médio -->
+      <section data-admin-panel="rep-avg-ticket" hidden>
+        <div class="ap-section-head">
+          <div>
+            <h2>Ticket Médio</h2>
+            <p>Visão do valor médio por pedido para medir rentabilidade.</p>
+          </div>
+          <div class="ap-section-head-actions">
+            <select class="filter-select" id="repTicketPeriod">
+              <option value="30">Últimos 30 dias</option>
+              <option value="7">Últimos 7 dias</option>
+              <option value="90">Trimestre</option>
+              <option value="365">Ano</option>
+            </select>
+          </div>
+        </div>
+        <div class="dash-kpis" id="repTicketKpis"></div>
+        <div class="dash-grid" style="margin-top:18px">
+          <div class="dash-card">
+            <div class="dash-card-head"><div><h3>Ticket médio diário</h3><p>Evolução do valor médio por pedido</p></div></div>
+            <svg class="dash-line" id="repTicketChart" viewBox="0 0 700 220" preserveAspectRatio="none"></svg>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-head"><div><h3>Distribuição</h3><p>Pedidos por faixa de valor</p></div></div>
+            <div class="dash-bars" id="repTicketRanges"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pedidos Pendentes -->
+      <section data-admin-panel="rep-pending" hidden>
+        <div class="ap-section-head">
+          <div>
+            <h2>Pedidos Pendentes</h2>
+            <p>Controle operacional dos pedidos em aberto e etapas de atendimento.</p>
+          </div>
+        </div>
+        <div class="dash-kpis" id="repPendingKpis"></div>
+        <div class="ap-table-wrap" style="margin-top:18px">
+          <div class="ap-table-scroll">
+            <table class="ap-data-table" id="repPendingTable">
+              <thead><tr><th>Pedido</th><th>Cliente</th><th>Aguardando há</th><th>Status atual</th><th class="num">Valor</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Relatório Financeiro -->
+      <section data-admin-panel="rep-financial" hidden>
+        <div class="ap-section-head">
+          <div>
+            <h2>Relatório Financeiro</h2>
+            <p>Faturamento por período e leitura das formas de pagamento.</p>
+          </div>
+          <div class="ap-section-head-actions">
+            <select class="filter-select" id="repFinPeriod">
+              <option value="30">Últimos 30 dias</option>
+              <option value="7">Últimos 7 dias</option>
+              <option value="90">Trimestre</option>
+              <option value="365">Ano</option>
+            </select>
+          </div>
+        </div>
+        <div class="dash-kpis" id="repFinKpis"></div>
+        <div class="dash-grid" style="margin-top:18px">
+          <div class="dash-card">
+            <div class="dash-card-head"><div><h3>Receita acumulada</h3><p>Faturamento ao longo do período</p></div></div>
+            <svg class="dash-line" id="repFinChart" viewBox="0 0 700 220" preserveAspectRatio="none"></svg>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-head"><div><h3>Forma de pagamento</h3><p>Distribuição dos pedidos pagos</p></div></div>
+            <div class="dash-donut-wrap">
+              <svg class="dash-pie" id="repFinPie" viewBox="0 0 180 180"></svg>
+              <div class="dash-legend" id="repFinPieLegend"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Abandono de Carrinho -->
+      <section data-admin-panel="rep-abandoned" hidden>
+        <div class="ap-section-head">
+          <div>
+            <h2>Abandono de Carrinho</h2>
+            <p>Monitoramento de oportunidades perdidas e pontos de melhora na conversão.</p>
+          </div>
+        </div>
+        <div class="dash-kpis" id="repAbandonedKpis"></div>
+        <div class="dash-grid equal" style="margin-top:18px">
+          <div class="dash-card">
+            <div class="dash-card-head"><div><h3>Funil de conversão</h3><p>Da visita ao pedido confirmado</p></div></div>
+            <div class="dash-bars" id="repAbandonedFunnel"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-head"><div><h3>Carrinhos abertos</h3><p>Clientes que adicionaram itens mas não finalizaram</p></div></div>
+            <div id="repAbandonedList" style="display:flex;flex-direction:column;gap:10px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Banners ─── -->
+      <section data-admin-panel="banners" hidden>
+        <div class="ap-section-head">
+          <div>
+            <h2>Banners do site</h2>
+            <p>Gerencie banners de cada página. Cada banner pode ter até 5 fotos em carrossel automático, com texto sobreposto e link opcional.</p>
+          </div>
+          <div class="ap-section-head-actions">
+            <button class="ap-btn ap-btn-primary" type="button" id="adminNewBanner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Novo banner
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtro por página -->
+        <div class="ap-data-toolbar">
+          <select class="filter-select" id="bannerPageFilter">
+            <option value="">Todas as páginas</option>
+            <option value="home">Página Inicial</option>
+            <option value="produtos">Produtos / Catálogo</option>
+            <option value="blog">Blog</option>
+            <option value="sobre">Quem somos</option>
+          </select>
+        </div>
+
+        <!-- Lista (grid de cards de banners) -->
+        <div class="prod-grid" id="adminBannerList"></div>
+
+      </section>
+
+      <!-- Drawer: criar / editar banner -->
+      <div class="prod-drawer" id="bannerDrawer">
+        <div class="prod-drawer-overlay" data-close-drawer></div>
+        <aside class="prod-drawer-panel" style="width:min(720px, 100%)">
+          <header class="prod-drawer-head">
+            <div>
+              <h3 id="bannerDrawerTitle">Novo banner</h3>
+              <p id="bannerDrawerSub">Configure página, proporção, slides e texto sobreposto.</p>
+            </div>
+            <button class="prod-drawer-close" type="button" data-close-drawer aria-label="Fechar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </header>
+          <div class="prod-drawer-body">
+            <form id="adminBannerForm">
+              <input type="hidden" name="id" />
+
+              <!-- Config geral -->
+              <div class="ap-form-grid">
+                <div class="ap-form-field">
+                  <label for="bannerPage">Página onde aparece</label>
+                  <select id="bannerPage" name="page">
+                    <option value="home">Página Inicial</option>
+                    <option value="produtos">Produtos / Catálogo</option>
+                    <option value="blog">Blog</option>
+                    <option value="sobre">Quem somos</option>
+                  </select>
+                </div>
+                <div class="ap-form-field">
+                  <label for="bannerAspect">Proporção (resolução)</label>
+                  <select id="bannerAspect" name="aspect">
+                    <option value="21/9">21:9 · Ultra-wide cinematográfico</option>
+                    <option value="16/9" selected>16:9 · Panorâmico (recomendado)</option>
+                    <option value="16/7">16:7 · Banner amplo</option>
+                    <option value="4/3">4:3 · Clássico</option>
+                    <option value="3/2">3:2 · Foto tradicional</option>
+                  </select>
+                </div>
+                <div class="ap-form-field">
+                  <label for="bannerTransition">Transição entre fotos (segundos)</label>
+                  <input id="bannerTransition" name="transitionMs" type="number" min="2" max="30" step="1" value="6" />
+                </div>
+                <div class="ap-form-field">
+                  <label for="bannerStatus">Status</label>
+                  <select id="bannerStatus" name="status">
+                    <option value="published">Publicado</option>
+                    <option value="draft">Rascunho</option>
+                  </select>
+                </div>
+                <div class="ap-form-field">
+                  <label for="bannerOrder">Ordem</label>
+                  <input id="bannerOrder" name="order" type="number" min="1" value="1" />
+                </div>
+                <div class="ap-form-field">
+                  <label for="bannerAlt">Descrição (acessibilidade)</label>
+                  <input id="bannerAlt" name="alt" placeholder="Banner principal da home" />
+                </div>
+              </div>
+
+              <!-- Slides do carrossel -->
+              <div class="bp-section" style="margin-top:16px;border:1px solid #E5E8EF;border-radius:12px">
+                <div class="bp-section-head" style="padding:14px 18px">
+                  <h4 style="font-family:'Sora',sans-serif;font-size:13.5px;font-weight:700;color:#131F35;display:flex;align-items:center;gap:8px">
+                    <span class="bp-section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+                    Slides do carrossel <span id="slidesCount" style="font-size:11.5px;color:#9EA6B4;font-weight:500;margin-left:6px">0/5</span>
+                  </h4>
+                  <button type="button" class="ap-btn ap-btn-primary ap-btn-sm" id="adminBannerAddSlide">+ Foto</button>
+                </div>
+                <div style="padding:0 18px 18px">
+                  <div id="adminBannerSlides" style="display:flex;flex-direction:column;gap:14px"></div>
+                </div>
+              </div>
+
+              <div class="ap-feedback blog-admin-feedback" id="adminBannerFeedback" aria-live="polite"></div>
+            </form>
+          </div>
+          <div class="prod-drawer-foot">
+            <button class="ap-btn ap-btn-ghost" type="button" data-close-drawer>Cancelar</button>
+            <button class="ap-btn ap-btn-primary" type="submit" form="adminBannerForm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span id="adminBannerSubmitLabel">Salvar banner</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ─── Categorias (taxonomia) ─── -->
+      <section data-admin-panel="categories" hidden>
+        <div class="ap-section-head">
+          <div>
+            <h2>Categorias dos produtos</h2>
+            <p>Gerencie os <strong>filtros</strong> que o cliente vê na página de catálogo. Adicione, edite ou remova categorias de cada tipo.</p>
+          </div>
+          <div class="ap-section-head-actions">
+            <button class="ap-btn ap-btn-primary" type="button" id="adminSaveTaxonomy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg>
+              Salvar alterações
+            </button>
+          </div>
+        </div>
+
+        <div class="ap-feedback blog-admin-feedback" id="taxonomyFeedback" aria-live="polite"></div>
+
+        <div class="dash-grid three" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3>Categorias (grupo)</h3>
+                <p>Tipo de produto: Larvicida, Vermífugo, etc.</p>
+              </div>
+              <button class="ap-btn ap-btn-ghost ap-btn-sm" type="button" data-tax-add="groups">+ Adicionar</button>
+            </div>
+            <div class="bp-rows" id="taxonomyGroups"></div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3>Espécies / público</h3>
+                <p>Bovinos, Equinos, Aves, etc.</p>
+              </div>
+              <button class="ap-btn ap-btn-ghost ap-btn-sm" type="button" data-tax-add="species">+ Adicionar</button>
+            </div>
+            <div class="bp-rows" id="taxonomySpecies"></div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3>Forma de uso</h3>
+                <p>Sal/ração, Pulverização, etc.</p>
+              </div>
+              <button class="ap-btn ap-btn-ghost ap-btn-sm" type="button" data-tax-add="uses">+ Adicionar</button>
+            </div>
+            <div class="bp-rows" id="taxonomyUses"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;padding:14px 16px;background:#FFF8EB;border:1px solid #F5DEB3;border-radius:10px;font-size:12.5px;color:#92400E">
+          <strong>Dica:</strong> O <em>slug</em> é o identificador técnico (não muda quando você renomeia). Use o mesmo slug que está nos produtos cadastrados pra não quebrar os filtros. Lembre-se de clicar em <strong>Salvar alterações</strong> ao terminar.
+        </div>
+      </section>
+
+      <!-- ─── Cálculo de Dose ─── -->
+
+      <!-- ─── Contatos ─── -->
+      <section data-admin-panel="leads" hidden>
+        <div class="ap-section-head">
+          <div>
+            <h2>Contatos</h2>
+            <p>Solicitações recebidas pelo site. Responda por e-mail ou marque como resolvido.</p>
+          </div>
+          <div class="ap-section-head-actions">
+            <button class="ap-btn ap-btn-ghost" type="button" id="adminExportLeads">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Exportar CSV
+            </button>
+            <button class="ap-btn ap-btn-ghost" type="button" id="adminAddExampleLead">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Exemplo
+            </button>
+          </div>
+        </div>
+
+        <div class="ap-leads-toolbar">
+          <div class="ap-search-wrap" style="flex:1;max-width:320px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="adminLeadsSearch" type="search" placeholder="Buscar por nome, e-mail ou mensagem..." autocomplete="off" />
+          </div>
+          <select id="adminLeadsFilter" class="ap-leads-filter">
+            <option value="all">Todos</option>
+            <option value="open">Abertos</option>
+            <option value="done">Resolvidos</option>
+          </select>
+        </div>
+
+        <div class="admin-list" id="adminLeadsList"></div>
+      </section>
+
+      <!-- ─── Google Drive / Downloads ─── -->
+      <section data-admin-panel="downloads" id="adminDownloadsPanel" hidden>
+        <div class="ap-section-head dl-page-head">
+          <div>
+            <h2>Downloads do site</h2>
+            <p>Selecione arquivos da pasta compartilhada e defina como eles aparecem para os visitantes.</p>
+          </div>
+          <div class="ap-section-head-actions">
+            <a class="ap-btn ap-btn-ghost" href="/downloads" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Abrir página de downloads
+            </a>
+            <button class="ap-btn ap-btn-primary" type="button" id="downloadsRefresh">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              Sincronizar dados
+            </button>
+          </div>
+        </div>
+
+        <div class="dl-command-strip">
+          <div class="dl-admin-status-card" id="driveStatusCard" data-state="loading" role="status" aria-live="polite" aria-atomic="true">
+            <div class="dl-status-orb" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17H7a5 5 0 0 1-.6-9.96A7 7 0 0 1 20 9.5 4 4 0 0 1 17 17z"/><path d="M12 11v8"/><polyline points="9 16 12 19 15 16"/></svg>
+            </div>
+            <div class="dl-status-copy">
+              <span class="dl-source-label">Pasta do Google Drive</span>
+              <h3 id="driveStatusTitle">Verificando pasta…</h3>
+              <p id="driveStatusText" hidden></p>
+            </div>
+          </div>
+
+          <div class="dl-overview" aria-label="Resumo dos downloads">
+            <div class="dl-overview-item">
+              <span>Visíveis no site</span>
+              <strong id="downloadPublishedMetric">0</strong>
+            </div>
+            <div class="dl-overview-item">
+              <span>Ocultos</span>
+              <strong id="downloadDraftMetric">0</strong>
+            </div>
+            <div class="dl-overview-item">
+              <span>Categorias</span>
+              <strong id="downloadCategoryMetric">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="dl-admin-feedback" id="downloadsFeedback" role="status" aria-live="polite" tabindex="-1"></div>
+
+        <div class="dl-workflow-intro">
+          <div>
+            <h3>Publicar arquivos do Drive</h3>
+            <p>Siga o fluxo ao lado: escolha, configure e publique.</p>
+          </div>
+          <ol class="dl-workflow-steps" aria-label="Etapas para publicar">
+            <li><span>1</span> Escolha</li>
+            <li><span>2</span> Configure</li>
+            <li><span>3</span> Publique</li>
+          </ol>
+        </div>
+
+        <div class="dl-admin-workspace">
+          <article class="dl-admin-card dl-drive-card">
+            <header class="dl-admin-card-head">
+              <div class="dl-card-title">
+                <span class="dl-step-number" aria-hidden="true">1</span>
+                <div>
+                  <h3>Escolha no Google Drive</h3>
+                  <p>Abra uma pasta, pesquise e marque os arquivos que deseja disponibilizar.</p>
+                </div>
+              </div>
+              <span class="dl-count-group"><strong id="driveItemCount" role="status" aria-live="polite" aria-atomic="true">0</strong><small>carregados</small></span>
+            </header>
+
+            <div class="dl-browser-tools">
+              <div class="dl-location-row">
+                <span class="dl-location-label">Pasta atual</span>
+                <nav class="dl-breadcrumb" id="driveBreadcrumb" aria-label="Caminho no Google Drive"></nav>
+              </div>
+              <form class="dl-search-row" id="driveSearchForm" role="search">
+                <label class="sr-only" for="driveSearch">Buscar arquivos nesta pasta e nas subpastas</label>
+                <div class="ap-search-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                  <input id="driveSearch" type="search" placeholder="Buscar nesta pasta e subpastas…" autocomplete="off" />
+                </div>
+                <button class="ap-btn ap-btn-ghost ap-btn-sm dl-search-clear" id="driveSearchClear" type="button" hidden>Limpar</button>
+                <button class="ap-btn ap-btn-ghost ap-btn-sm" type="submit">Buscar</button>
+              </form>
+            </div>
+
+            <div class="dl-drive-table" role="region" aria-label="Arquivos do Google Drive">
+              <div class="dl-drive-table-head" id="driveTableHead" hidden>
+                <span><label class="dl-check-target" title="Selecionar itens carregados"><input class="dl-check" id="driveSelectAll" type="checkbox" aria-label="Selecionar todos os itens carregados" /></label></span>
+                <span aria-label="Tipo"></span>
+                <span class="dl-col-name">Nome</span>
+                <span class="dl-col-size">Tamanho</span>
+                <span class="dl-col-modified">Modificado</span>
+                <span aria-label="Ações"></span>
+              </div>
+              <div class="dl-drive-list" id="driveItemsList" tabindex="-1" aria-busy="true">
+                <div class="dl-state" role="status"><span class="dl-spinner" aria-hidden="true"></span><strong>Carregando arquivos…</strong></div>
+              </div>
+            </div>
+            <div class="dl-load-more" id="driveLoadMoreWrap" hidden>
+              <button class="ap-btn ap-btn-ghost ap-btn-sm" id="driveLoadMore" type="button">Carregar mais arquivos</button>
+            </div>
+          </article>
+
+          <aside class="dl-admin-side">
+            <article class="dl-admin-card dl-publish-card" id="drivePublishBar" data-state="empty">
+              <header class="dl-admin-card-head">
+                <div class="dl-card-title">
+                  <span class="dl-step-number" aria-hidden="true">2</span>
+                  <div>
+                    <h3>Configure e publique</h3>
+                    <p>Defina como a seleção aparecerá no site.</p>
+                  </div>
+                </div>
+              </header>
+
+              <div class="dl-publish-empty" id="drivePublishEmpty">
+                <span class="dl-publish-empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <strong>Selecione arquivos para começar</strong>
+                <span>Use as caixas na lista do Drive. Sua seleção será mantida ao navegar entre pastas.</span>
+              </div>
+
+              <div class="dl-publish-content" id="drivePublishContent" hidden>
+                <div class="dl-selection-head">
+                  <div>
+                    <span class="dl-eyebrow">Sua seleção</span>
+                    <strong id="driveSelectionCount" role="status" aria-live="polite" aria-atomic="true">0 itens selecionados</strong>
+                  </div>
+                  <button class="ap-mini-btn" id="driveClearSelection" type="button">Limpar seleção</button>
+                </div>
+                <div class="dl-selected-preview" id="driveSelectedPreview"></div>
+
+                <fieldset class="dl-publish-field">
+                  <legend class="dl-field-heading">
+                    <span>Categorias no site</span>
+                    <em>Obrigatório</em>
+                  </legend>
+                  <div class="dl-category-choices" id="drivePublishCategories"></div>
+                  <button class="dl-text-button" id="downloadCategoriesJump" type="button">Criar ou gerenciar categorias</button>
+                </fieldset>
+
+                <fieldset class="dl-publish-field dl-permission-field">
+                  <legend>O visitante poderá</legend>
+                  <div class="dl-publish-permissions">
+                    <label>
+                      <input id="driveAllowView" type="checkbox" checked />
+                      <span><strong>Preview no site</strong><small>Abrir no navegador quando o formato for compatível</small></span>
+                    </label>
+                    <label>
+                      <input id="driveAllowDownload" type="checkbox" checked />
+                      <span><strong>Download do arquivo</strong><small>Salvar uma cópia no dispositivo</small></span>
+                    </label>
+                  </div>
+                  <small class="dl-field-hint" id="drivePermissionHint" role="status" aria-live="polite"></small>
+                </fieldset>
+
+                <label class="dl-recursive-option" id="driveRecursiveWrap" title="Inclui os arquivos que estão dentro das pastas selecionadas" hidden>
+                  <input id="driveRecursive" type="checkbox" checked />
+                  <span><strong>Incluir arquivos dentro das pastas</strong><small>Também publica o conteúdo das subpastas selecionadas.</small></span>
+                </label>
+
+                <p class="dl-publish-note">Se um arquivo já estiver cadastrado, os dados do Drive serão sincronizados e as personalizações existentes serão preservadas.</p>
+                <button class="ap-btn ap-btn-primary dl-publish-submit" id="drivePublishSelected" type="button" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 21h14a2 2 0 0 0 2-2v-3"/><path d="M3 16v3a2 2 0 0 0 2 2"/></svg>
+                  <span data-publish-label>Selecione uma categoria</span>
+                </button>
+              </div>
+            </article>
+
+            <details class="dl-admin-card dl-category-card" id="downloadCategoriesPanel">
+              <summary class="dl-category-summary">
+                <span>
+                  <strong>Gerenciar categorias</strong>
+                  <small>Organize os filtros da página pública.</small>
+                </span>
+                <span class="dl-count-badge" id="downloadCategoryCount">0</span>
+              </summary>
+              <div class="dl-category-content">
+                <form class="dl-category-form" id="downloadCategoryForm">
+                  <input type="hidden" name="id" />
+                  <label class="sr-only" for="downloadCategoryName">Nome da categoria</label>
+                  <div class="dl-category-form-row">
+                    <input id="downloadCategoryName" name="name" required maxlength="60" placeholder="Nome da nova categoria" />
+                    <button class="ap-btn ap-btn-primary ap-btn-sm" type="submit" id="downloadCategorySubmit">Adicionar</button>
+                  </div>
+                  <label class="sr-only" for="downloadCategoryDescription">Descrição da categoria</label>
+                  <input class="dl-category-description" id="downloadCategoryDescription" name="description" maxlength="160" placeholder="Descrição (opcional)" />
+                  <label class="dl-category-active"><input id="downloadCategoryActive" name="active" type="checkbox" checked /> Categoria disponível para novas publicações</label>
+                  <div class="dl-category-edit-actions" id="downloadCategoryEditActions" hidden>
+                    <small>Editando categoria</small>
+                    <button class="ap-mini-btn" id="downloadCategoryCancel" type="button">Cancelar</button>
+                  </div>
+                </form>
+                <div class="dl-category-list" id="downloadCategoryList" tabindex="-1" aria-busy="true">
+                  <div class="dl-state" role="status"><span class="dl-spinner" aria-hidden="true"></span><span>Carregando categorias…</span></div>
+                </div>
+              </div>
+            </details>
+          </aside>
+        </div>
+
+        <article class="dl-admin-card dl-published-card">
+          <header class="dl-admin-card-head dl-published-head">
+            <div>
+              <span class="dl-eyebrow">Área pública</span>
+              <h3>Downloads no site</h3>
+              <p>Veja rapidamente se cada arquivo está no site e o que o visitante pode fazer.</p>
+            </div>
+            <span class="dl-count-group"><strong id="publishedDownloadCount">0</strong><small>cadastrados</small></span>
+          </header>
+          <div class="dl-published-tools">
+            <label class="sr-only" for="publishedDownloadSearch">Buscar downloads cadastrados</label>
+            <div class="ap-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input id="publishedDownloadSearch" type="search" placeholder="Buscar por nome, descrição ou categoria…" autocomplete="off" />
+            </div>
+            <select class="dl-filter-select" id="publishedDownloadCategory" aria-label="Filtrar downloads por categoria">
+              <option value="">Todas as categorias</option>
+            </select>
+            <select class="dl-filter-select" id="publishedDownloadStatus" aria-label="Filtrar downloads por visibilidade">
+              <option value="">Todas as visibilidades</option>
+              <option value="published">Visíveis no site</option>
+              <option value="draft">Ocultos</option>
+            </select>
+            <select class="dl-filter-select" id="publishedDownloadAccess" aria-label="Filtrar downloads por acesso disponível">
+              <option value="">Todos os acessos</option>
+              <option value="download-enabled">Download liberado</option>
+              <option value="download-disabled">Download não liberado</option>
+              <option value="preview-enabled">Preview disponível</option>
+              <option value="preview-disabled">Preview indisponível</option>
+            </select>
+            <button class="ap-btn ap-btn-ghost ap-btn-sm" id="publishedDownloadClearFilters" type="button" hidden>Limpar filtros</button>
+          </div>
+          <div class="dl-results-summary">
+            <strong id="publishedDownloadResultCount" tabindex="-1" role="status" aria-live="polite" aria-atomic="true">0 de 0 itens</strong>
+            <span>Liberado significa que a ação está disponível aos visitantes. Itens ocultos nunca ficam acessíveis.</span>
+          </div>
+          <div class="dl-access-legend" role="note" aria-label="Como interpretar os indicadores de acesso">
+            <strong>Como ler:</strong>
+            <span><i class="dl-legend-dot" aria-hidden="true"></i>Liberado: o visitante pode usar a ação agora.</span>
+            <span><i class="dl-legend-dot is-blocked" aria-hidden="true"></i>Não liberado: veja o motivo indicado no arquivo.</span>
+          </div>
+          <div class="dl-published-table" role="region" aria-label="Downloads cadastrados no site">
+            <div class="dl-published-table-head" id="publishedDownloadTableHead" hidden>
+              <span aria-label="Tipo"></span>
+              <span>Arquivo</span>
+              <span>Categorias</span>
+              <span>Acesso do visitante</span>
+              <span>Visibilidade</span>
+              <span>Ações</span>
+            </div>
+            <div class="dl-published-list" id="publishedDownloadList" tabindex="-1" aria-busy="true">
+              <div class="dl-state" role="status"><span class="dl-spinner" aria-hidden="true"></span><span>Carregando downloads…</span></div>
+            </div>
+          </div>
+        </article>
+
+        <div class="prod-drawer" id="downloadEditDrawer" aria-hidden="true" inert>
+          <div class="prod-drawer-overlay" data-download-edit-close></div>
+          <aside class="prod-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="downloadEditTitle" aria-describedby="downloadEditDescriptionText" tabindex="-1">
+            <header class="prod-drawer-head">
+              <div>
+                <h3 id="downloadEditTitle">Editar download</h3>
+                <p id="downloadEditDescriptionText">Personalize como este arquivo aparece na página pública.</p>
+              </div>
+              <button class="prod-drawer-close" type="button" data-download-edit-close aria-label="Fechar editor">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </header>
+            <div class="prod-drawer-body">
+              <div class="dl-drawer-feedback" id="downloadEditFeedback" role="alert" tabindex="-1"></div>
+              <form id="downloadEditForm">
+                <input type="hidden" name="id" />
+                <div class="ap-form-grid">
+                  <div class="ap-form-field full">
+                    <label for="downloadEditName">Nome exibido</label>
+                    <input id="downloadEditName" name="name" maxlength="240" required />
+                  </div>
+                  <div class="ap-form-field full">
+                    <label for="downloadEditDescription">Descrição</label>
+                    <textarea id="downloadEditDescription" name="description" rows="5" maxlength="3000" placeholder="Explique brevemente o conteúdo e para quem ele é indicado."></textarea>
+                  </div>
+                  <fieldset class="ap-form-field full dl-edit-fieldset">
+                    <legend>Categorias</legend>
+                    <div class="dl-category-choices dl-edit-category-choices" id="downloadEditCategories"></div>
+                  </fieldset>
+                  <fieldset class="ap-form-field full dl-edit-fieldset">
+                    <legend>Permissões públicas</legend>
+                    <div class="dl-edit-permissions">
+                      <label><input id="downloadEditAllowView" name="allowView" type="checkbox" /> Preview no site</label>
+                      <label><input id="downloadEditAllowDownload" name="allowDownload" type="checkbox" /> Download do arquivo</label>
+                    </div>
+                    <small id="downloadEditPermissionHint">Ao menos uma opção deve permanecer ativa.</small>
+                    <div class="dl-edit-access-result" id="downloadEditAccessResult" role="status" aria-live="polite"></div>
+                  </fieldset>
+                </div>
+              </form>
+            </div>
+            <footer class="prod-drawer-foot">
+              <button class="ap-btn ap-btn-ghost" type="button" data-download-edit-close>Cancelar</button>
+              <button class="ap-btn ap-btn-primary" id="downloadEditSubmit" type="submit" form="downloadEditForm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13"/><polyline points="7 3 7 8 15 8"/></svg>
+                Salvar alterações
+              </button>
+            </footer>
+          </aside>
+        </div>
+
+        <div class="prod-drawer drawer-wide dl-preview-drawer" id="downloadPreviewDrawer" aria-hidden="true" inert>
+          <div class="prod-drawer-overlay" data-download-preview-close></div>
+          <aside class="prod-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="downloadPreviewTitle" aria-describedby="downloadPreviewMeta" tabindex="-1">
+            <header class="prod-drawer-head">
+              <div>
+                <span class="dl-eyebrow">Preview dentro do painel</span>
+                <h3 id="downloadPreviewTitle">Pré-visualização do arquivo</h3>
+                <p id="downloadPreviewMeta">Carregando informações do arquivo…</p>
+              </div>
+              <button class="prod-drawer-close" id="downloadPreviewClose" type="button" data-download-preview-close aria-label="Fechar pré-visualização">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </header>
+            <div class="prod-drawer-body">
+              <div class="dl-preview-context">
+                <div class="dl-preview-context-copy">
+                  <strong>Experiência do visitante</strong>
+                  <span>Esta é a mesma versão liberada na página pública.</span>
+                </div>
+                <div class="dl-access-summary" id="downloadPreviewAccess" role="group" aria-label="Acesso público do arquivo"></div>
+              </div>
+              <div class="dl-preview-stage" id="downloadPreviewStage" aria-busy="false"></div>
+            </div>
+            <footer class="prod-drawer-foot">
+              <span class="dl-preview-footer-info">Se o preview não carregar, abra o arquivo em uma nova guia.</span>
+              <button class="ap-btn ap-btn-ghost" type="button" data-download-preview-close>Fechar</button>
+              <a class="ap-btn ap-btn-ghost" id="downloadPreviewOpen" href="#" target="_blank" rel="noopener noreferrer">
+                Abrir em nova guia
+              </a>
+              <a class="ap-btn ap-btn-primary" id="downloadPreviewDownload" href="#" hidden>
+                Baixar arquivo
+              </a>
+            </footer>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ─── Configurações ─── -->
+      <section data-admin-panel="settings" hidden>
+        <div class="ap-section-head">
+          <div>
+            <h2>Configurações</h2>
+            <p>Dados centrais usados para atendimento, contato e comunicação do site.</p>
+          </div>
+        </div>
+
+        <div class="ap-settings-card ap-card">
+          <div class="ap-card-head">
+            <h3>Informações de contato</h3>
+          </div>
+          <div class="ap-card-body">
+            <form id="adminSettingsForm">
+              <div class="ap-form-grid">
+                <div class="ap-form-field full">
+                  <label for="settingsPromo">Texto da faixa superior</label>
+                  <input id="settingsPromo" name="promoText" placeholder="FRETE GRÁTIS para pedidos acima de R$ 500" required />
+                </div>
+                <div class="ap-form-field">
+                  <label for="settingsPhone">Telefone</label>
+                  <input id="settingsPhone" name="phone" placeholder="0800 723 1616" required />
+                </div>
+                <div class="ap-form-field">
+                  <label for="settingsEmail">E-mail</label>
+                  <input id="settingsEmail" name="email" type="email" placeholder="contato@champion.ind.br" required />
+                </div>
+                <div class="ap-form-field full">
+                  <label for="settingsWhatsapp">WhatsApp (somente números com DDD e DDI)</label>
+                  <input id="settingsWhatsapp" name="whatsapp" placeholder="556240150742" required />
+                </div>
+              </div>
+              <div class="ap-feedback blog-admin-feedback" id="adminSettingsFeedback" aria-live="polite"></div>
+              <div class="ap-form-actions blog-admin-actions">
+                <button class="ap-btn ap-btn-primary" type="submit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13"/><polyline points="7 3 7 8 15 8"/></svg>
+                  Salvar configurações
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /ap-content -->
+  </div><!-- /ap-main -->
+</div><!-- /ap-shell -->
+
+<script src="/js/admin-auth.js?v=20260904-1"></script>
+<script src="/js/pages/admin-shell.js?v=1"></script>
+<script src="/js/customer-store.js?v=20260902-3"></script>
+<script src="/js/order-store.js?v=20260902-3"></script>
+<script type="module" src="/js/admin.js?v=20261029-4-banners"></script>
+<script src="/js/admin-customers.js?v=20260902-3"></script>
+<script type="module" src="/js/admin-downloads.js?v=20260924-1"></script>
+
+<!-- Dashboard charts (vanilla SVG, sem dependências) -->
+<script src="/js/pages/admin-dashboard.js?v=1"></script>
+
+<!-- Pedidos / Clientes / Relatórios -->
+<script src="/js/pages/admin-reports.js?v=1"></script>
+</body>
+</html>
