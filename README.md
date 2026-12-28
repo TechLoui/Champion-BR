@@ -63,6 +63,7 @@ Os diretórios `frontend/` e `backend/` são usados pelas configurações de pub
 | Navegação e carrinho | Menu, conta, carrinho persistido no navegador e componentes compartilhados | `frontend/js/main.js`, `frontend/css/styles.css` |
 | Produtos | Catálogo Shopify, variantes, apresentações, disponibilidade e regras de exibição do CMS | `js/shopify-client.js`, `js/products-cms.js`, `js/product-data.js` |
 | Checkout | Cria um carrinho Shopify e direciona o comprador para `checkoutUrl` | `js/pages/checkout.js`, `js/shopify-client.js` |
+| Boletos | Consulta no portal financeiro, com acesso no topo, menu mobile e rodapé | `js/boletos.js`, `css/boletos.css` |
 | Pedidos Shopify | Login Shopify, sessão no backend e pedidos do cliente autenticado | `backend/routes/conta.js`, `frontend/js/conta-shopify.js` |
 | Cadastro existente | Login, perfil e dados de clientes do sistema local/Firebase | `js/customer-store.js`, `js/order-store.js`, `js/pages/cliente-conta.js`, `js/pages/minha-conta.js` |
 | Atendimento por IA | Busca de produtos, orientação comercial e inclusão confirmada no carrinho | `frontend/js/chat-widget.js`, `backend/routes/chat.js`, `backend/lib/` |
@@ -110,6 +111,8 @@ Os endereços abaixo são os valores completos aceitos pelos módulos. Defina os
 Em localhost, os downloads públicos já usam a API local por padrão. Esses overrides não trocam o projeto Firebase nem o catálogo Shopify; essas configurações continuam nos arquivos públicos de cada integração. O login Shopify também exige as credenciais e o callback do ambiente de teste.
 
 A prévia editorial isolada fica em `http://127.0.0.1:5500/painel-blog.html?preview=1`, com dados no navegador.
+
+A central de boletos utiliza `https://boletos.championpainel.com/`. Nos domínios Champion autorizados pelo portal, ela abre em uma janela sobre o site. Em localhost e outras origens, abre em nova aba. A consulta e a emissão são processadas pelo portal financeiro; o carrinho e o checkout continuam utilizando Shopify.
 
 ## Configuração
 
